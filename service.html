@@ -27,12 +27,26 @@
   </nav>
 
   <!-- Page Header -->
-  <header class="page-header">
-    <div class="container">
-      <h1>Our Creative Services</h1>
-      <p>Choose professional photography and videography packages tailored to capture every precious moment of yours.</p>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="home.html" aria-label="FrameCraft home">
+        <img src="assets/image/FrameCraft_logo.png" alt="FrameCraft logo">
+      </a>
+      
+      <button class="menu-btn" id="menuButton" type="button" onclick="toggleMenu()" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">
+       
+      </button>
+      
+      <nav id="mainNav" aria-label="Main navigation">
+        <a class="active" href="home.html" onclick="closeMenu()">Home</a>
+        <a href="about.html" onclick="closeMenu()">About Us</a>
+        <a href="service.html" onclick="closeMenu()">Services</a>
+        <a href="gallery.html" onclick="closeMenu()">Gallery</a>
+        <a href="contact.html" onclick="closeMenu()">Contact</a>
+      </nav>
     </div>
   </header>
+
 
   <!-- Main Services Section -->
   <section class="section">
