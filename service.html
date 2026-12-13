@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FrameCraft Photography and Videography Services & Packages.">
+  <title>Services | FrameCraft Photography & Videography</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar with Logo -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="home.html" class="logo">
+        <!-- Adjust extension (.png / .jpg / .webp) if different -->
+        <img src="assets/image/FrameCraft_logo.png" alt="FrameCraft Logo" class="logo-img">
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      <div class="nav-links" id="navLinks">
+        <a href="home.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="service.html" class="active">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Our Creative Services</h1>
+      <p>Choose professional photography and videography packages tailored to capture every precious moment of yours.</p>
+    </div>
+  </header>
+
+  <!-- Main Services Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Service Packages</h2>
+      <p class="section-subtitle">Use the category filters below to find the session package that best suits your event needs.</p>
+
+      <!-- Filter Buttons -->
+      <div class="filter-buttons">
+        <button type="button" class="filter-btn active" data-filter="all">All Services</button>
+        <button type="button" class="filter-btn" data-filter="graduation">Graduation Photo</button>
+        <button type="button" class="filter-btn" data-filter="wedding">Wedding</button>
+        <button type="button" class="filter-btn" data-filter="event">Event Documentation</button>
+        <button type="button" class="filter-btn" data-filter="personal">Personal Photoshoot</button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid-4" id="serviceGrid">
+        <!-- Card 1: Graduation -->
+        <article class="card" data-category="graduation">
+          <span class="card-badge">Popular</span>
+          <img src="assets/image/service/graduation.jpg" alt="Graduation Photo Package">
+          <div class="card-body">
+            <span class="category-tag">Graduation Photo</span>
+            <h3>Graduation Photo</h3>
+            <p class="price">Starting from IDR 350,000</p>
+            <p class="desc">Outdoor photo sessions on campus or in the studio to celebrate graduation with family and friends.</p>
+            <ul class="features">
+              <li>1.5 – 2 hours session duration</li>
+              <li>20 premium color-graded photos</li>
+              <li>All raw files (Google Drive)</li>
+              <li>1 Professional photographer</li>
+            </ul>
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn-outline detail-btn"
+                data-title="Graduation Photo"
+                data-category="Graduation Photo"
+                data-price="IDR 350,000 - IDR 750,000"
+                data-img="assets/graduation.jpg"
+                data-details="Includes pose concept consultation, choice of indoor/outdoor campus locations, personal & family group sessions, 20 high-res retouched photos, and all original files via Google Drive."
+              >
+                Package Details
+              </button>
+              <a
+                href="https://wa.me/6285961102844?text=Hello%20FrameCraft,%20I%20am%20interested%20in%20booking%20the%20Graduation%20Photo%20Package."
+                target="_blank"
+                rel="noopener"
+                class="btn-primary"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Wedding -->
+        <article class="card" data-category="wedding">
+          <span class="card-badge">Best Seller</span>
+          <img src="assets/image/service/wedding.avif" alt="Wedding Photo & Film">
+          <div class="card-body">
+            <span class="category-tag">Wedding</span>
+            <h3>Wedding Photo &amp; Film</h3>
+            <p class="price">Starting from IDR 2,500,000</p>
+            <p class="desc">Full coverage of wedding ceremony and reception with artistic photography and a cinematic highlight film.</p>
+            <ul class="features">
+              <li>Full ceremony &amp; reception coverage</li>
+              <li>2 Photographers &amp; 1 Videographer</li>
+              <li>3–5 minute cinematic highlight video</li>
+              <li>All digital photo &amp; video files</li>
+            </ul>
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn-outline detail-btn"
+                data-title="Wedding Photo & Film"
+                data-category="Wedding"
+                data-price="IDR 2,500,000 - IDR 6,000,000"
+                data-img="assets/wedding.avif"
+                data-details="Complete wedding ceremony documentation with an experienced team, 100+ cinematic color-graded photos, a 3–5 minute highlight video, and exclusive printed album options."
+              >
+                Package Details
+              </button>
+              <a
+                href="https://wa.me/6285961102844?text=Hello%20FrameCraft,%20I%20am%20interested%20in%20booking%20the%20Wedding%20Photo%20%26%20Film%20Package."
+                target="_blank"
+                rel="noopener"
+                class="btn-primary"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Event Documentation -->
+        <article class="card" data-category="event">
+          <img src="assets/image/service/event documentation.avif" alt="Event Documentation">
+          <div class="card-body">
+            <span class="category-tag">Event Documentation</span>
+            <h3>Event Documentation</h3>
+            <p class="price">Starting from IDR 1,200,000</p>
+            <p class="desc">Coverage of seminars, corporate events, concerts, and special celebrations from start to finish.</p>
+            <ul class="features">
+              <li>Up to 4 hours of event coverage</li>
+              <li>Publication-ready photos (same-day edit)</li>
+              <li>Event documentation recap video</li>
+              <li>Professional photo &amp; video team</li>
+            </ul>
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn-outline detail-btn"
+                data-title="Event Documentation"
+                data-category="Event Documentation"
+                data-price="IDR 1,200,000 - IDR 3,500,000"
+                data-img="assets/event documentation.avif"
+                data-details="Ideal for seminars, corporate gatherings, product launches, and birthdays. Includes same-day delivery of selected photos for social media needs."
+              >
+                Package Details
+              </button>
+              <a
+                href="https://wa.me/6285961102844?text=Hello%20FrameCraft,%20I%20am%20interested%20in%20booking%20the%20Event%20Documentation%20Package."
+                target="_blank"
+                rel="noopener"
+                class="btn-primary"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Personal Photoshoot -->
+        <article class="card" data-category="personal">
+          <img src="assets/image/service/personal photo.avif" alt="Personal Photoshoot">
+          <div class="card-body">
+            <span class="category-tag">Personal Photoshoot</span>
+            <h3>Personal Photoshoot</h3>
+            <p class="price">Starting from IDR 400,000</p>
+            <p class="desc">Personal, couple, or personal branding portrait sessions with pose direction tailored to your style.</p>
+            <ul class="features">
+              <li>Concept &amp; outfit consultation</li>
+              <li>15 professionally retouched photos</li>
+              <li>Choice of indoor/outdoor locations</li>
+              <li>Pose direction from the photographer</li>
+            </ul>
+            <div class="card-actions">
+              <button
+                type="button"
+                class="btn-outline detail-btn"
+                data-title="Personal Photoshoot"
+                data-category="Personal Photoshoot"
+                data-price="IDR 400,000 - IDR 950,000"
+                data-img="assets/personal photo.avif"
+                data-details="A relaxed 1.5-hour session for solo portraits, couples, or business/creative profiles with professional style guidance and lighting."
+              >
+                Package Details
+              </button>
+              <a
+                href="https://wa.me/6285961102844?text=Hello%20FrameCraft,%20I%20am%20interested%20in%20booking%20the%20Personal%20Photoshoot%20Package."
+                target="_blank"
+                rel="noopener"
+                class="btn-primary"
+              >
+                Book Now
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section Soft: How to Book -->
+  <section class="section-soft">
+    <div class="container">
+      <h2 class="section-title">How to Book a Service</h2>
+      <p class="section-subtitle">An easy and transparent booking process from initial consultation to receiving your photos.</p>
+
+      <div class="grid-3">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <h3>Choose Package &amp; Schedule</h3>
+          <p class="desc">Select your desired service package and contact our team to check date availability.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <h3>Concept Consultation</h3>
+          <p class="desc">Discuss location, color themes, number of participants, and special requirements before the shoot day.</p>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <h3>Photo Session &amp; Delivery</h3>
+          <p class="desc">Enjoy a guided photo session and receive all high-quality edited results via a cloud link.</p>
+        </div>
+      </div>
+
+      <div class="cta-center">
+        <a href="https://wa.me/6285961102844?text=Hello%20FrameCraft,%20I%20would%20like%20to%20consult%20about%20a%20custom%20package." target="_blank" rel="noopener" class="btn-primary">Chat via WhatsApp</a>
+        <a href="contact.html" class="btn-outline">View Contact Page</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Package Detail Modal -->
+  <div class="modal" id="serviceModal" aria-hidden="true">
+    <div class="modal-content">
+      <button type="button" class="modal-close" id="closeModal">&times;</button>
+      <img id="modalImg" src="" alt="Package Preview">
+      <span class="category-tag" id="modalCategory"></span>
+      <h3 id="modalTitle"></h3>
+      <p class="price" id="modalPrice"></p>
+      <p class="desc" id="modalDetails"></p>
+      <div class="modal-footer">
+        <a href="#" id="modalBookingBtn" target="_blank" rel="noopener" class="btn-primary">Book via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>FrameCraft Studio</h4>
+        <p>A creative photography and videography studio capturing every special moment with a warm and timeless aesthetic.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="service.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Us</h4>
+        <ul>
+          <li><a href="https://wa.me/6285961102844" target="_blank" rel="noopener">WhatsApp: +62 859-6110-2844</a></li>
+          <li><a href="contact.html">Consultation Form</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2026 FrameCraft Copyright &middot; All Rights Reserved</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

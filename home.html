@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FrameCraft photography and videography studio.">
+  <title>FrameCraft | Photography & Videography</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="home.html" aria-label="FrameCraft home">
+        <img src="assets/image/FrameCraft_logo.png" alt="FrameCraft logo">
+      </a>
+      
+      <button class="menu-btn" id="menuButton" type="button" onclick="toggleMenu()" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">
+       
+      </button>
+      
+      <nav id="mainNav" aria-label="Main navigation">
+        <a class="active" href="home.html" onclick="closeMenu()">Home</a>
+        <a href="about.html" onclick="closeMenu()">About Us</a>
+        <a href="service.html" onclick="closeMenu()">Services</a>
+        <a href="gallery.html" onclick="closeMenu()">Gallery</a>
+        <a href="contact.html" onclick="closeMenu()">Contact</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main>
+    <section class="hero">
+      <img class="hero-image" src="assets/image/home/background.jpg" alt="FrameCraft photography studio">
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <p class="eyebrow">Photography · Videography · Storytelling</p>
+        <h1>Capture Your Moments, Perfectly.</h1>
+        <p>Professional photography and videography for life's greatest milestones. We turn meaningful moments into timeless visual stories.</p>
+        <div class="hero-actions">
+          <a class="button gold" href="service.html">View Services</a>
+          <a class="button outline" href="contact.html">Contact Us</a>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">What We Do</p>
+            <h2>Our Creative Services</h2>
+          </div>
+          <p>From once-in-a-lifetime celebrations to personal milestones, every frame is crafted with care and purpose.</p>
+        </div>
+        
+        <div class="cards">
+          <article class="card">
+            <img src="assets/image/home/gradution.jpg" alt="Graduation photography session">
+            <div><h3>Graduation Photography</h3><p>Celebrate your achievement with polished portraits and meaningful moments with family and friends.</p><a href="service.html">Explore service →</a></div>
+          </article>
+          <article class="card">
+            <img src="assets/image/home/weddding.jpg" alt="Wedding photography">
+            <div><h3>Wedding Photo Film</h3><p>Preserve the emotion, details, and atmosphere of your wedding in photographs and cinematic film.</p><a href="service.html">Explore service →</a></div>
+          </article>
+          <article class="card">
+            <img src="assets/image/home/event.jpg" alt="Event documentation" >
+            <div><h3>Event Documentation</h3><p>Capture conferences, corporate gatherings, and special events from start to finish.</p><a href="service.html">Explore service →</a></div>
+          </article>
+          <article class="card">
+            <img src="assets/image/home/personal.jpg" alt="Personal portrait photoshoot" >
+            <div><h3>Personal Photoshoot</h3><p>Show your personality through a relaxed portrait session shaped around your story and style.</p><a href="service.html">Explore service →</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section soft" id="gallery">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">Selected Moments</p><h2>Stories Through Our Lens</h2></div>
+          <a class="button light" href="gallery.html">View Full Gallery</a>
+        </div>
+        
+        <div class="gallery">
+          <figure><img src="assets/image/home/featured_photography.jpg" alt="FrameCraft featured photography"><figcaption><strong>Honest Moments</strong><span>Photography</span></figcaption></figure>
+          <figure><img src="assets/image/home/wedding2.jpg" alt="FrameCraft wedding photography"><figcaption><strong>Timeless Bonds</strong><span>Wedding</span></figcaption></figure>
+          <figure><img src="assets/image/home/graduation2.jpg" alt="FrameCraft graduation photography"><figcaption><strong>New Beginnings</strong><span>Graduation</span></figcaption></figure>
+        </div>
+        
+        <div class="showreel">
+          <img src="assets/image/home/showreel.jpg" alt="FrameCraft showreel preview" >
+          <div><p class="eyebrow">Behind Every Frame</p><h3>See Our Stories in Motion</h3><p>Explore selected moments from our photography and videography projects.</p><a class="button gold" href="gallery.html">Watch Showreel</a></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section dark-section">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">The FrameCraft Difference</p><h2>Why Choose Us</h2></div><p>We combine professional tools with thoughtful creative direction to deliver work you can keep for years.</p></div>
+        <div class="reasons">
+          <article><span>01</span><h3>Professional Gear</h3><p>Reliable equipment helps us create clear, high-quality photographs and videos.</p></article>
+          <article><span>02</span><h3>Creative Direction</h3><p>We plan each session to reflect the people, atmosphere, and story behind it.</p></article>
+          <article><span>03</span><h3>Express Delivery</h3><p>Our organized workflow helps you receive your finished memories promptly.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="footer-logo" href="home.html">FrameCraft</a><p>A creative photography and videography studio capturing life's signature moments with clarity and warmth.</p></div>
+        <div><h3>Navigation</h3><a href="home.html">Home</a><a href="about.html">About Us</a><a href="service.html">Services</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact</a></div>
+        <div><h3>Social Media</h3><a href="contact.html#socials">Instagram</a><a href="contact.html#socials">YouTube</a><a href="contact.html#socials">TikTok</a></div>
+        <div><h3>Direct Contact</h3><a href="https://wa.me/6285961102844" >Chat via WhatsApp</a><a href="contact.html">Studio Information</a></div>
+      </div>
+      <div class="copyright"><span>© 2026 FrameCraft Creative Studio. All rights reserved.</span><span>Academic Web Design &amp; Development Final Project</span></div>
+    </div>
+  </footer>
+<script src="script.js"></script>
+</body>
+</html>

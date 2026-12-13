@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>FrameCraft Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR (menu atas). UBAH: nama menu/link ganti di sini -->
+ <header>
+    <div class="container header-inner">
+      <a class="logo" href="assets/image/FrameCraft_logo.png" aria-label="FrameCraft home">
+        <img src="assets/image/FrameCraft_logo.png" alt="FrameCraft logo">
+      </a>
+
+      <button class="menu-btn" id="menuButton" type="button" onclick="toggleMenu()" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="home.html" onclick="closeMenu()">Home</a>
+        <a href="about.html" onclick="closeMenu()">About Us</a>
+        <a href="service.html" onclick="closeMenu()">Services</a>
+        <a class="active" href="gallery.html" onclick="closeMenu()">Gallery</a>
+        <a href="contact.html" onclick="closeMenu()">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- FILTER. UBAH: nama tombol ganti di sini. Tambah tombol = salin 1 baris button -->
+    <section class="filters">
+      FILTERS:
+      <button class="active" data-filter="all">All</button>
+      <button data-filter="photography">Photography</button>
+      <button data-filter="videography">Videography</button>
+      <button data-filter="weddings">Weddings</button>
+      <button data-filter="graduations">Graduations</button>
+    </section>
+
+    <!-- FOTO. UBAH: ganti foto1.jpg dengan nama file gambarmu. Tambah foto = salin 1 div card -->
+    <section class="grid photos">
+      <div class="card" data-category="photography"><img src="assets/image/gallery/photograpy.jpeg" alt="Photo 1"></div>
+      <div class="card" data-category="weddings"><img src="assets/image/gallery/weding1.jpeg" alt="Photo 2"></div>
+      <div class="card" data-category="graduations"><img src="assets/image/gallery/graduation2.jpeg" alt="Photo 3"></div>
+      <div class="card" data-category="photography"><img src="assets/image/gallery/photograpy2.jpeg" alt="Photo 4"></div>
+      <div class="card" data-category="weddings"><img src="assets/image/gallery/weding2 - Copy.jpeg" alt="Photo 5"></div>
+      <div class="card" data-category="graduations"><img src="assets/image/gallery/graduation3.jpeg" alt="Photo 6"></div>
+    </section>
+
+    <!-- VIDEO. UBAH: ganti VIDEO_ID dengan ID YouTube (setelah v= di link) -->
+    <section class="grid videos">
+      <div class="card" data-category="videography">
+        <iframe src="https://youtu.be/DTGNlk2cXa0?si=F3kfc7MuxMB-P7Dx"></iframe>
+      </div>
+      <div class="card" data-category="videography">
+        <iframe src="https://youtu.be/m0FYJ3s67hg?si=mnqqcHjYGF2KhbDG"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER. UBAH: teks footer ganti di sini -->
+  <footer>FrameCraft Gallery · High-Res Asset Showcase</footer>
+
+  <!-- LIGHTBOX (tampilan gambar besar). Awalnya tersembunyi -->
+<div id="lightbox"><img id="besar" src="" alt=""></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
