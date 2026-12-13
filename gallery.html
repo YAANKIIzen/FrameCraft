@@ -8,25 +8,26 @@
 <body>
 
   <!-- NAVBAR (menu atas). UBAH: nama menu/link ganti di sini -->
- <header>
+  <header>
     <div class="container header-inner">
-      <a class="logo" href="assets/image/FrameCraft_logo.png" aria-label="FrameCraft home">
+      <a class="logo" href="home.html" aria-label="FrameCraft home">
         <img src="assets/image/FrameCraft_logo.png" alt="FrameCraft logo">
       </a>
-
+      
       <button class="menu-btn" id="menuButton" type="button" onclick="toggleMenu()" aria-label="Open navigation" aria-controls="mainNav" aria-expanded="false">
-        <span></span><span></span><span></span>
+       
       </button>
-
+      
       <nav id="mainNav" aria-label="Main navigation">
-        <a href="home.html" onclick="closeMenu()">Home</a>
+        <a class="active" href="home.html" onclick="closeMenu()">Home</a>
         <a href="about.html" onclick="closeMenu()">About Us</a>
         <a href="service.html" onclick="closeMenu()">Services</a>
-        <a class="active" href="gallery.html" onclick="closeMenu()">Gallery</a>
+        <a href="gallery.html" onclick="closeMenu()">Gallery</a>
         <a href="contact.html" onclick="closeMenu()">Contact</a>
       </nav>
     </div>
   </header>
+
 
   <main>
     <!-- FILTER. UBAH: nama tombol ganti di sini. Tambah tombol = salin 1 baris button -->
