@@ -13,32 +13,44 @@ function closeMenu() {
 
 
 
-//Ruth gallery
+
+// Ruth gallery
 const buttons = document.querySelectorAll('.filters button');
 const cards = document.querySelectorAll('.card');
 
-// Saat tombol diklik:
-buttons.forEach(btn => btn.onclick = () => {
-  // 1. pindahkan tanda aktif (warna merah) ke tombol yang diklik
-  buttons.forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-
-  // 2. tampilkan kartu yang kategorinya cocok, sembunyikan sisanya
-  cards.forEach(c => c.style.display =
-    btn.dataset.filter == 'all' || c.dataset.category == btn.dataset.filter ? '' : 'none');
-});
-// Saat gambar diklik: salin gambarnya ke lightbox, lalu tampilkan
 const lightbox = document.getElementById('lightbox');
 const besar = document.getElementById('besar');
 
-document.querySelectorAll('.card img').forEach(img => img.onclick = () => {
-  besar.src = img.src;
-  lightbox.style.display = 'flex';
-});
+if (lightbox && besar) {
 
-// Saat lightbox diklik: sembunyikan lagi
-lightbox.onclick = () => lightbox.style.display = 'none';
+  // Filter kategori galeri
+  buttons.forEach(btn => btn.onclick = () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
 
+    cards.forEach(card => {
+      card.style.display =
+        btn.dataset.filter === 'all' ||
+        card.dataset.category === btn.dataset.filter
+          ? ''
+          : 'none';
+    });
+  });
+
+  // Buka gambar di lightbox
+  document.querySelectorAll('.card img').forEach(img => {
+    img.onclick = () => {
+      besar.src = img.src;
+      lightbox.style.display = 'flex';
+    };
+  });
+
+  // Tutup lightbox
+  lightbox.onclick = () => {
+    lightbox.style.display = 'none';
+  };
+
+}
 
 
 
@@ -63,82 +75,114 @@ navLinks.forEach(function (link) {
 
 
 
+
 //Jonathan - service
+
+/* FrameCraft - Service JavaScript */
+
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Toggle Menu Mobile
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.getElementById('navLinks');
 
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-    });
-  }
-
-  // 2. Filter Kategori Layanan
+  // 1. SERVICE CATEGORY FILTER
   const filterButtons = document.querySelectorAll('.filter-btn');
   const serviceCards = document.querySelectorAll('#serviceGrid .card');
 
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterButtons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+  filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
 
-      const category = btn.getAttribute('data-filter');
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
 
-      serviceCards.forEach((card) => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
+      const category = button.dataset.filter;
+
+      serviceCards.forEach(card => {
+        const cardCategory = card.dataset.category;
+
+        card.style.display =
+          category === 'all' || category === cardCategory
+            ? ''
+            : 'none';
       });
+
     });
   });
 
-  // 3. Modal Detail Paket
+
+  // 2. SERVICE PACKAGE DETAILS MODAL
   const modal = document.getElementById('serviceModal');
   const closeModal = document.getElementById('closeModal');
   const detailButtons = document.querySelectorAll('.detail-btn');
 
   if (modal) {
-    detailButtons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const title = btn.getAttribute('data-title');
-        const category = btn.getAttribute('data-category');
-        const price = btn.getAttribute('data-price');
-        const img = btn.getAttribute('data-img');
-        const details = btn.getAttribute('data-details');
 
-        document.getElementById('modalImg').src = img;
-        document.getElementById('modalCategory').textContent = category;
-        document.getElementById('modalTitle').textContent = title;
-        document.getElementById('modalPrice').textContent = price;
-        document.getElementById('modalDetails').textContent = details;
-        document.getElementById('modalBookingBtn').href =
-          `https://wa.me/6285961102844?text=${encodeURIComponent(`Halo FrameCraft, saya ingin booking paket ${title} (${price}).`)}`;
+    detailButtons.forEach(button => {
+      button.addEventListener('click', () => {
+
+        const title = button.dataset.title;
+        const category = button.dataset.category;
+        const price = button.dataset.price;
+        const image = button.dataset.img;
+        const details = button.dataset.details;
+
+        const modalImg = document.getElementById('modalImg');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalDetails = document.getElementById('modalDetails');
+        const bookingButton = document.getElementById('modalBookingBtn');
+
+        if (modalImg) {
+          modalImg.src = image;
+          modalImg.alt = title;
+        }
+
+        if (modalCategory) modalCategory.textContent = category;
+        if (modalTitle) modalTitle.textContent = title;
+        if (modalPrice) modalPrice.textContent = price;
+        if (modalDetails) modalDetails.textContent = details;
+
+        if (bookingButton) {
+          const message =
+            `Halo FrameCraft, saya ingin booking paket ${title} (${price}).`;
+
+          bookingButton.href =
+            `https://wa.me/6285961102844?text=${encodeURIComponent(message)}`;
+        }
 
         modal.classList.add('show');
         modal.setAttribute('aria-hidden', 'false');
+
       });
     });
 
+    // Tutup modal
     const hideModal = () => {
       modal.classList.remove('show');
       modal.setAttribute('aria-hidden', 'true');
     };
 
-    if (closeModal) closeModal.addEventListener('click', hideModal);
+    if (closeModal) {
+      closeModal.addEventListener('click', hideModal);
+    }
 
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) hideModal();
+    // Tutup ketika klik di luar modal
+    modal.addEventListener('click', event => {
+      if (event.target === modal) {
+        hideModal();
+      }
     });
+
+    // Tutup dengan tombol Escape
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && modal.classList.contains('show')) {
+        hideModal();
+      }
+    });
+
   }
+
 });
 
-
-
-//Ruto - contact
+//Aqillah - contact
 const menuButton = document.getElementById("menuButton");
 const mainNav = document.getElementById("mainNav");
 
