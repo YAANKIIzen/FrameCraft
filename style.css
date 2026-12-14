@@ -1,5 +1,5 @@
 /* ========================================================================== 
-   FRAMECRAFT — SIMPLE SHARED STYLESHEET
+   FRAMECRAFT \E2\80\94 SIMPLE SHARED STYLESHEET
    Based on FrameCraft_Project_Planning_Updated(2).pptx
    Files: home.html, about.html, service.html, gallery.html, contact.html
 
@@ -564,12 +564,34 @@ body:not(.home-page) .showreel > img {
   color: var(--crimson);
 }
 
+/* Service Modal */
+.modal {
+  display: none;
+}
+
+.modal.show {
+  display: flex;
+}
+
 /* [SERVICE] Four service package cards. */
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: 18px;
+}
+/* SERVICE FILTER */
+#serviceGrid > .card.hidden {
+  display: none;
+}
+
+/* SERVICE MODAL */
+.modal {
+  display: none;
+}
+
+.modal.show {
+  display: flex;
 }
 
 .grid-4 > .card {
@@ -1274,4 +1296,20 @@ body > footer:not(.footer) {
   .map iframe {
     min-height: 250px;
   }
+}
+
+
+/* [SERVICE] Hide cards excluded by the category filter. */
+#serviceGrid > .card.is-hidden {
+  display: none !important;
+}
+
+/* [SERVICE] Prevent the page from scrolling behind the open package modal. */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* [SERVICE] Show a simple menu icon on the mobile Services header. */
+#menuButton::before {
+  content: '\2630';
 }
