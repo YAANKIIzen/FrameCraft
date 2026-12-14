@@ -1,22 +1,21 @@
-/* ==========================================================================
-   FRAMECRAFT — SHARED WEBSITE STYLESHEET
-   Based on: FrameCraft_Project_Planning_Updated(2).pptx
-   Applies to: home(2).html, about.html, service.html, gallery.html, contact.html\n
-   HOW TO READ THE FILE
-   [GLOBAL]  = shared by all five pages
-   [HOME]    = home(2).html
-   [ABOUT]   = about.html
-   [SERVICE] = service.html
-   [GALLERY] = gallery.html
-   [CONTACT] = contact.html
+/* ========================================================================== 
+   FRAMECRAFT — SIMPLE SHARED STYLESHEET
+   Based on FrameCraft_Project_Planning_Updated(2).pptx
+   Files: home.html, about.html, service.html, gallery.html, contact.html
+
+   [GLOBAL]  Styles shared by all pages
+   [HOME]    home.html
+   [ABOUT]   about.html
+   [SERVICE] service.html
+   [GALLERY] gallery.html
+   [CONTACT] contact.html
+
+   Design: simple layout, no animations or transitions.
    ========================================================================== */
 
-/* [GLOBAL] Typography shared by all five pages.
-   The contact page already loads these fonts in its HTML; this import ensures
-   the same typography is available on the other four pages too. */
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-/* [GLOBAL] FrameCraft's five primary brand colors from the project PPT. */
+/* [GLOBAL] FrameCraft color palette from the project PPT. */
 :root {
   --cream: #FDF5E6;
   --ink: #2C1E1B;
@@ -24,31 +23,21 @@
   --orange: #E67E22;
   --gold: #F1C40F;
 
-  /* Supporting values are transparent variations of the five brand colors. */
-  --text-muted: rgba(44, 30, 27, 0.72);
-  --text-soft: rgba(253, 245, 230, 0.78);
-  --line: rgba(44, 30, 27, 0.15);
-  --line-light: rgba(253, 245, 230, 0.2);
-  --cream-glass: rgba(253, 245, 230, 0.96);
-  --shadow: 0 14px 36px rgba(44, 30, 27, 0.12);
-
+  --muted: rgba(44, 30, 27, 0.72);
+  --light-text: rgba(253, 245, 230, 0.82);
+  --line: rgba(44, 30, 27, 0.18);
+  --light-line: rgba(253, 245, 230, 0.22);
   --serif: 'Playfair Display', Georgia, serif;
   --sans: 'Plus Jakarta Sans', Arial, sans-serif;
-  --container: 1200px;
-  --radius: 10px;
-  --transition: 220ms ease;
 }
 
-/* [GLOBAL] Base layout, typography, images, and form controls. */
-*,
-*::before,
-*::after {
+/* [GLOBAL] Basic elements. */
+* {
   box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-behavior: auto;
 }
 
 body {
@@ -56,27 +45,13 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  font: 400 16px/1.7 var(--sans);
+  font: 400 16px/1.65 var(--sans);
 }
 
-body,
-button,
-input,
-textarea,
-select {
-  font-family: var(--sans);
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   margin-top: 0;
   color: inherit;
   font-family: var(--serif);
-  font-weight: 700;
   line-height: 1.2;
 }
 
@@ -94,107 +69,87 @@ img {
   max-width: 100%;
 }
 
+button, input, textarea, select {
+  font: inherit;
+}
+
 button {
-  color: inherit;
   cursor: pointer;
 }
 
-button,
-a,
-input,
-textarea,
-select {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
+button:focus-visible, a:focus-visible,
+input:focus-visible, textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid rgba(230, 126, 34, 0.55);
+  outline: 2px solid var(--orange);
   outline-offset: 3px;
 }
 
-/* [GLOBAL] Reusable centered content width. */
+/* [GLOBAL] Shared content width. */
 .container {
-  width: min(var(--container), calc(100% - 48px));
-  margin-inline: auto;
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
 }
 
-/* ==========================================================================
-   [GLOBAL] HEADER, LOGO, AND NAVIGATION
-   HTML files: home(2).html, about.html, gallery.html, contact.html
-   SERVICE has its own .navbar / .nav-container structure, styled below.
+/* ========================================================================== 
+   [GLOBAL] HEADER AND NAVIGATION
+   Used by Home, About, Gallery, Contact, and the Services navbar.
    ========================================================================== */
 
-/* [GLOBAL] Sticky header for Home, About, Gallery, and Contact. */
-body > header:not(.page-header) {
+body > header:not(.page-header),
+.navbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--cream-glass);
+  background: var(--cream);
   border-bottom: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+}
+
+.navbar {
+  width: 100%;
 }
 
 .header-inner,
 .nav-container {
   position: relative;
-  min-height: 76px;
+  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
 }
 
+.navbar .nav-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
 .logo {
   display: inline-flex;
-  flex: 0 0 auto;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .logo img,
 .logo-img {
-  width: 118px;
-  height: 62px;
+  width: 112px;
+  height: 58px;
   object-fit: contain;
 }
 
-/* [GLOBAL] Home/About/Gallery/Contact navigation. */
 #mainNav,
 #siteNav,
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.2vw, 30px);
+  gap: 26px;
 }
 
 #mainNav a,
 #siteNav a,
 .nav-links a {
-  position: relative;
-  padding: 9px 0;
-  color: var(--text-muted);
+  color: var(--muted);
   font-size: 13px;
   font-weight: 700;
-  transition: color var(--transition);
-}
-
-#mainNav a::after,
-#siteNav a::after,
-.nav-links a::after {
-  position: absolute;
-  right: 0;
-  bottom: 2px;
-  left: 0;
-  height: 2px;
-  background: var(--orange);
-  content: '';
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--transition);
 }
 
 #mainNav a:hover,
@@ -206,33 +161,20 @@ body > header:not(.page-header) {
   color: var(--crimson);
 }
 
-#mainNav a:hover::after,
-#siteNav a:hover::after,
-.nav-links a:hover::after,
-#mainNav a.active::after,
-#siteNav a.active::after,
-.nav-links a.active::after {
-  transform: scaleX(1);
-}
-
-/* [GLOBAL] Mobile menu controls in Home, About, Gallery, and Contact. */
 .menu-btn,
 .menu-toggle {
   display: none;
-  width: 44px;
-  height: 42px;
+  width: 42px;
+  height: 40px;
   align-items: center;
   justify-content: center;
+  padding: 6px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 5px;
   background: transparent;
   color: var(--ink);
-  font-size: 24px;
+  font-size: 23px;
   line-height: 1;
-}
-
-.menu-btn:has(span) {
-  flex-direction: column;
 }
 
 .menu-btn span {
@@ -240,140 +182,89 @@ body > header:not(.page-header) {
   width: 21px;
   height: 2px;
   margin: 4px auto;
-  border-radius: 2px;
   background: var(--ink);
 }
 
-/* Home has an empty menu button in the supplied HTML; draw its icon here. */
-.menu-btn:not(:has(span))::before {
+/* [HOME] Its menu button has no icon element in the HTML. */
+.home-page .menu-btn::before {
   content: '\2630';
-  font-size: 23px;
 }
 
-/* ==========================================================================
-   [GLOBAL] BUTTON SYSTEM
-   HTML files: home(2).html, service.html, contact.html
+/* ========================================================================== 
+   [GLOBAL] BUTTONS
    ========================================================================== */
 
 .button,
 .btn-primary,
 .btn-outline {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 11px 21px;
+  display: inline-block;
+  padding: 11px 20px;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 5px;
   font-size: 13px;
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.4;
   text-align: center;
-  transition: background var(--transition), color var(--transition),
-              border-color var(--transition), transform var(--transition),
-              box-shadow var(--transition);
 }
 
-.button:hover,
-.btn-primary:hover,
-.btn-outline:hover {
-  transform: translateY(-2px);
-}
-
-/* [HOME] Primary red CTA: .button.gold is the existing HTML class name. */
+/* [HOME] Main and secondary hero buttons. */
 .button.gold,
-.btn-primary {
-  background: var(--crimson);
-  color: var(--cream);
-}
-
-.button.gold:hover,
-.btn-primary:hover {
-  background: var(--orange);
-  color: var(--ink);
-  box-shadow: 0 8px 18px rgba(178, 34, 34, 0.16);
-}
-
-/* [HOME] Secondary button on the hero image. */
-.button.outline {
-  border-color: rgba(253, 245, 230, 0.72);
-  background: transparent;
-  color: var(--cream);
-}
-
-.button.outline:hover {
-  border-color: var(--cream);
-  background: var(--cream);
-  color: var(--ink);
-}
-
-/* [HOME] Light button used above the featured gallery. */
-.button.light {
-  border-color: var(--crimson);
-  background: transparent;
-  color: var(--crimson);
-}
-
-.button.light:hover {
-  background: var(--crimson);
-  color: var(--cream);
-}
-
-/* [SERVICE] Outline buttons on service cards and the booking CTA. */
-.btn-outline {
-  border-color: var(--crimson);
-  background: transparent;
-  color: var(--crimson);
-}
-
-.btn-outline:hover {
-  background: var(--crimson);
-  color: var(--cream);
-}
-
-/* [CONTACT] Contact page button variants. */
-.button.follow {
-  border-color: var(--crimson);
-  background: var(--cream);
-  color: var(--crimson);
-}
-
-.button.follow:hover {
-  background: var(--crimson);
-  color: var(--cream);
-}
-
+.btn-primary,
 .button.whatsapp {
   background: var(--crimson);
   color: var(--cream);
 }
 
+.button.gold:hover,
+.btn-primary:hover,
 .button.whatsapp:hover {
   background: var(--orange);
   color: var(--ink);
 }
 
-/* ==========================================================================
-   [HOME + ABOUT] HERO IMAGE BANNER
-   HTML files: home(2).html and about.html
+.button.outline {
+  border-color: var(--cream);
+  background: transparent;
+  color: var(--cream);
+}
+
+.button.outline:hover {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.button.light,
+.btn-outline,
+.button.follow {
+  border-color: var(--crimson);
+  background: transparent;
+  color: var(--crimson);
+}
+
+.button.light:hover,
+.btn-outline:hover,
+.button.follow:hover {
+  background: var(--crimson);
+  color: var(--cream);
+}
+
+/* ========================================================================== 
+   [HOME + ABOUT] HERO BANNER
    ========================================================================== */
 
 .hero {
   position: relative;
   display: flex;
-  min-height: clamp(480px, 62vw, 620px);
+  min-height: 560px;
   align-items: center;
   overflow: hidden;
   background: var(--ink);
   color: var(--cream);
-  isolation: isolate;
 }
 
 .hero-image,
 .hero-shade {
   position: absolute;
-  z-index: -1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -381,23 +272,16 @@ body > header:not(.page-header) {
 
 .hero-image {
   object-fit: cover;
-  object-position: center;
-  opacity: 0.72;
+  opacity: 0.65;
 }
 
 .hero-shade {
-  background: linear-gradient(
-    90deg,
-    rgba(44, 30, 27, 0.96) 0%,
-    rgba(44, 30, 27, 0.78) 44%,
-    rgba(44, 30, 27, 0.24) 100%
-  );
+  background: linear-gradient(90deg, rgba(44, 30, 27, 0.94), rgba(44, 30, 27, 0.45));
 }
 
 .hero-content {
   position: relative;
-  z-index: 1;
-  padding-block: 90px;
+  padding: 80px 0;
 }
 
 .eyebrow {
@@ -405,8 +289,7 @@ body > header:not(.page-header) {
   color: var(--orange);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 2px;
-  line-height: 1.5;
+  letter-spacing: 1.8px;
   text-transform: uppercase;
 }
 
@@ -417,17 +300,15 @@ body > header:not(.page-header) {
 }
 
 .hero h1 {
-  max-width: 760px;
-  margin-bottom: 20px;
-  font-size: clamp(42px, 6vw, 72px);
-  letter-spacing: -1.5px;
+  max-width: 740px;
+  margin-bottom: 18px;
+  font-size: clamp(40px, 6vw, 68px);
 }
 
 .hero-content > p:not(.eyebrow) {
-  max-width: 590px;
-  margin-bottom: 28px;
-  color: var(--text-soft);
-  font-size: 16px;
+  max-width: 580px;
+  margin-bottom: 26px;
+  color: var(--light-text);
 }
 
 .hero-actions {
@@ -436,94 +317,74 @@ body > header:not(.page-header) {
   gap: 12px;
 }
 
-/* ==========================================================================
-   [GLOBAL] STANDARD CONTENT SECTIONS AND SECTION HEADINGS
-   HTML files: home(2).html, about.html, service.html
+/* ========================================================================== 
+   [GLOBAL + HOME + ABOUT] SECTIONS AND CONTENT CARDS
    ========================================================================== */
 
 .section,
 .section-soft {
-  padding-block: clamp(58px, 7vw, 88px);
+  padding: 72px 0;
 }
 
 .section.soft,
 .section-soft {
-  background: rgba(230, 126, 34, 0.07);
+  background: rgba(230, 126, 34, 0.08);
 }
 
 .section-heading {
   display: flex;
   align-items: end;
   justify-content: space-between;
-  gap: 28px;
-  margin-bottom: 34px;
+  gap: 24px;
+  margin-bottom: 30px;
 }
 
 .section-heading h2,
 .section-title {
-  margin-bottom: 0;
-  font-size: clamp(30px, 4vw, 44px);
-  letter-spacing: -0.7px;
+  margin-bottom: 8px;
+  font-size: clamp(28px, 4vw, 40px);
 }
 
 .section-heading > p,
 .section-subtitle {
   max-width: 500px;
-  margin-bottom: 3px;
-  color: var(--text-muted);
+  margin-bottom: 0;
+  color: var(--muted);
   font-size: 14px;
 }
 
-.section-title {
-  margin-bottom: 12px;
-}
-
-/* ==========================================================================
-   [HOME + ABOUT] CONTENT CARDS
-   Home: four service cards. About: three creative-team cards.
-   HTML files: home(2).html and about.html
-   ========================================================================== */
-
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
 }
 
-.cards .card {
+.card {
+  min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 6px;
   background: var(--cream);
-  box-shadow: 0 5px 18px rgba(44, 30, 27, 0.045);
-  transition: transform var(--transition), box-shadow var(--transition),
-              border-color var(--transition);
 }
 
-.cards .card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(178, 34, 34, 0.35);
-  box-shadow: var(--shadow);
-}
-
-.cards .card > img {
+.card img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
 .cards .card > div {
-  padding: 21px;
+  padding: 18px;
 }
 
 .cards .card h3 {
-  margin-bottom: 9px;
+  margin-bottom: 8px;
   font-size: 20px;
 }
 
 .cards .card p {
   margin-bottom: 14px;
-  color: var(--text-muted);
+  color: var(--muted);
   font-size: 13px;
 }
 
@@ -531,22 +392,13 @@ body > header:not(.page-header) {
   color: var(--crimson);
   font-size: 13px;
   font-weight: 700;
-  transition: color var(--transition);
 }
 
-.cards .card a:not(.button):hover {
-  color: var(--orange);
-}
-
-/* ==========================================================================
-   [HOME] FEATURED GALLERY
-   HTML file: home(2).html — .gallery, figure, figcaption
-   ========================================================================== */
-
+/* [HOME] Three featured photos. */
 .gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
 }
 
 .gallery figure {
@@ -554,53 +406,37 @@ body > header:not(.page-header) {
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 6px;
   background: var(--cream);
-  box-shadow: 0 5px 18px rgba(44, 30, 27, 0.05);
 }
 
-.gallery figure img {
+.gallery img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform 450ms ease;
-}
-
-.gallery figure:hover img {
-  transform: scale(1.04);
 }
 
 .gallery figcaption {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 10px;
+  padding: 13px 15px;
   font-size: 13px;
 }
 
-.gallery figcaption strong {
-  font-weight: 700;
-}
-
 .gallery figcaption span {
-  color: var(--text-muted);
-  font-size: 12px;
+  color: var(--muted);
 }
 
-/* ==========================================================================
-   [HOME + ABOUT] SHOWREEL / PROFILE FEATURE BLOCK
-   HTML files: home(2).html and about.html
-   ========================================================================== */
-
+/* [HOME + ABOUT] Showreel and company profile block. */
 .showreel {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: 1.1fr 1fr;
   align-items: center;
-  gap: clamp(22px, 4vw, 42px);
-  margin-top: 30px;
-  padding: clamp(20px, 3vw, 30px);
-  border-radius: 12px;
+  gap: 30px;
+  margin-top: 28px;
+  padding: 24px;
+  border-radius: 7px;
   background: var(--ink);
   color: var(--cream);
 }
@@ -608,32 +444,26 @@ body > header:not(.page-header) {
 .showreel > img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 7px;
+  border-radius: 4px;
   object-fit: cover;
 }
 
 .showreel h3 {
-  margin-bottom: 12px;
-  font-size: clamp(23px, 3vw, 30px);
+  margin-bottom: 10px;
+  font-size: 26px;
 }
 
 .showreel p:not(.eyebrow) {
-  margin-bottom: 20px;
-  color: var(--text-soft);
+  color: var(--light-text);
   font-size: 14px;
 }
 
-/* [ABOUT] Story block uses the same .showreel HTML structure, with a more
-   portrait-friendly image proportion than the Home showreel preview. */
+/* [ABOUT] Company profile image. */
 body:not(.home-page) .showreel > img {
   aspect-ratio: 4 / 3;
 }
 
-/* ==========================================================================
-   [HOME + ABOUT] MISSION, VISION, AND WHY-CHOOSE-US PANELS
-   HTML files: home(2).html and about.html
-   ========================================================================== */
-
+/* [HOME + ABOUT] Mission, vision, and reasons panels. */
 .dark-section {
   background: var(--ink);
   color: var(--cream);
@@ -641,39 +471,30 @@ body:not(.home-page) .showreel > img {
 
 .dark-section .section-heading > p,
 .reasons p {
-  color: var(--text-soft);
+  color: var(--light-text);
 }
 
 .reasons {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
 }
 
 .reasons article {
-  min-width: 0;
-  padding: 25px;
-  border: 1px solid var(--line-light);
-  border-radius: var(--radius);
-  background: rgba(253, 245, 230, 0.055);
-  transition: border-color var(--transition), transform var(--transition),
-              background var(--transition);
-}
-
-.reasons article:hover {
-  transform: translateY(-4px);
-  border-color: var(--orange);
-  background: rgba(230, 126, 34, 0.1);
+  padding: 22px;
+  border: 1px solid var(--light-line);
+  border-radius: 6px;
+  background: rgba(253, 245, 230, 0.05);
 }
 
 .reasons span {
   color: var(--gold);
-  font: 700 23px var(--serif);
+  font: 700 22px var(--serif);
 }
 
 .reasons h3 {
-  margin: 12px 0 8px;
-  font-size: 22px;
+  margin: 10px 0 8px;
+  font-size: 21px;
 }
 
 .reasons p {
@@ -681,95 +502,53 @@ body:not(.home-page) .showreel > img {
   font-size: 14px;
 }
 
-/* ==========================================================================
-   [SERVICE] SERVICES PAGE HEADER, PACKAGES, FILTERS, AND BOOKING STEPS
-   HTML file: service.html
+/* ========================================================================== 
+   [SERVICE] SERVICES PAGE
    ========================================================================== */
 
-/* [SERVICE] service.html uses <nav class="navbar"> rather than a header. */
-.navbar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: block;
-  width: 100%;
-  background: var(--cream-glass);
-  border-bottom: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-}
-
-.navbar .nav-container {
-  width: min(var(--container), calc(100% - 48px));
-  margin-inline: auto;
-}
-
 .page-header {
-  position: relative;
   display: flex;
-  min-height: 270px;
+  min-height: 250px;
   align-items: center;
-  overflow: hidden;
-  background: linear-gradient(115deg, var(--ink), var(--crimson));
+  background: var(--ink);
   color: var(--cream);
   text-align: center;
 }
 
-.page-header::after {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(241, 196, 15, 0.17), transparent 38%);
-  content: '';
-  pointer-events: none;
-}
-
 .page-header .container {
-  position: relative;
-  z-index: 1;
-  padding-block: 55px;
+  padding: 45px 0;
 }
 
 .page-header h1 {
   margin-bottom: 12px;
   color: var(--cream);
-  font-size: clamp(36px, 5vw, 54px);
+  font-size: clamp(34px, 5vw, 52px);
 }
 
 .page-header p {
-  max-width: 720px;
+  max-width: 700px;
   margin: 0 auto;
-  color: var(--text-soft);
+  color: var(--light-text);
   font-size: 14px;
 }
 
-/* [SERVICE] Service category filters. */
 .filter-buttons {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  margin: 28px 0 34px;
+  gap: 9px;
+  margin: 26px 0 32px;
 }
 
 .filter-btn,
 .filters button {
-  min-height: 40px;
-  padding: 9px 16px;
+  padding: 9px 15px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 4px;
   background: transparent;
-  color: var(--text-muted);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 700;
-  transition: background var(--transition), color var(--transition),
-              border-color var(--transition), transform var(--transition);
-}
-
-.filter-btn:hover,
-.filters button:hover {
-  transform: translateY(-1px);
-  border-color: var(--orange);
-  color: var(--crimson);
 }
 
 .filter-btn.active,
@@ -779,32 +558,24 @@ body:not(.home-page) .showreel > img {
   color: var(--cream);
 }
 
-/* [SERVICE] Four package cards: Graduation, Wedding, Event, Personal. */
+.filter-btn:hover,
+.filters button:hover {
+  border-color: var(--orange);
+  color: var(--crimson);
+}
+
+/* [SERVICE] Four service package cards. */
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
-  gap: 20px;
+  gap: 18px;
 }
 
 .grid-4 > .card {
   position: relative;
   display: flex;
-  min-width: 0;
   flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--cream);
-  box-shadow: 0 5px 18px rgba(44, 30, 27, 0.055);
-  transition: transform var(--transition), box-shadow var(--transition),
-              border-color var(--transition);
-}
-
-.grid-4 > .card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(178, 34, 34, 0.35);
-  box-shadow: var(--shadow);
 }
 
 .grid-4 > .card > img {
@@ -815,16 +586,14 @@ body:not(.home-page) .showreel > img {
 
 .card-badge {
   position: absolute;
-  z-index: 2;
-  top: 14px;
-  left: 14px;
-  padding: 6px 10px;
-  border-radius: 4px;
+  top: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  border-radius: 3px;
   background: var(--gold);
   color: var(--ink);
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.4px;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
@@ -832,39 +601,37 @@ body:not(.home-page) .showreel > img {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 20px;
+  padding: 18px;
 }
 
 .category-tag {
-  display: inline-flex;
+  display: inline-block;
   align-self: flex-start;
   margin-bottom: 9px;
-  padding: 5px 9px;
-  border-radius: 4px;
-  background: rgba(230, 126, 34, 0.13);
+  padding: 5px 8px;
+  border-radius: 3px;
+  background: rgba(230, 126, 34, 0.14);
   color: var(--crimson);
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
 .card-body h3 {
   margin-bottom: 8px;
-  font-size: 21px;
+  font-size: 20px;
 }
 
 .price {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   color: var(--crimson);
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .desc {
-  color: var(--text-muted);
+  color: var(--muted);
   font-size: 12px;
-  line-height: 1.75;
 }
 
 .card-body .desc {
@@ -873,73 +640,69 @@ body:not(.home-page) .showreel > img {
 
 .features {
   display: grid;
-  gap: 8px;
-  margin: 0 0 20px;
+  gap: 7px;
+  margin: 0 0 18px;
   padding: 0;
   list-style: none;
 }
 
 .features li {
   position: relative;
-  padding-left: 20px;
-  color: var(--text-muted);
+  padding-left: 18px;
+  color: var(--muted);
   font-size: 11px;
-  line-height: 1.55;
 }
 
 .features li::before {
   position: absolute;
-  top: 0;
   left: 0;
   color: var(--orange);
   content: '\2713';
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .card-actions {
   display: grid;
-  gap: 9px;
+  gap: 8px;
   margin-top: auto;
 }
 
 .card-actions .btn-primary,
 .card-actions .btn-outline {
   width: 100%;
-  min-height: 40px;
-  padding: 9px 12px;
+  padding: 9px 10px;
   font-size: 11px;
 }
 
-/* [SERVICE] Three-step booking process. */
+/* [SERVICE] Booking steps. */
 .section-soft {
-  background: rgba(230, 126, 34, 0.07);
+  background: rgba(230, 126, 34, 0.08);
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 32px;
+  gap: 18px;
+  margin-top: 28px;
 }
 
 .step-item {
-  padding: 24px;
+  padding: 22px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 6px;
   background: var(--cream);
 }
 
 .step-num {
   display: inline-grid;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   place-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   border-radius: 50%;
   background: var(--crimson);
   color: var(--cream);
   font-family: var(--serif);
-  font-size: 18px;
   font-weight: 700;
 }
 
@@ -957,10 +720,10 @@ body:not(.home-page) .showreel > img {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 38px;
+  margin-top: 32px;
 }
 
-/* [SERVICE] Package detail modal. Supports aria-hidden and common open classes. */
+/* [SERVICE] Package detail modal. */
 .modal {
   position: fixed;
   z-index: 1000;
@@ -969,8 +732,8 @@ body:not(.home-page) .showreel > img {
   align-items: center;
   justify-content: center;
   overflow-y: auto;
-  padding: 24px;
-  background: rgba(44, 30, 27, 0.78);
+  padding: 20px;
+  background: rgba(44, 30, 27, 0.8);
 }
 
 .modal[aria-hidden="false"],
@@ -983,56 +746,46 @@ body:not(.home-page) .showreel > img {
 .modal-content {
   position: relative;
   width: min(560px, 100%);
-  max-height: min(88vh, 850px);
+  max-height: 88vh;
   overflow-y: auto;
-  padding: 28px;
+  padding: 25px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 6px;
   background: var(--cream);
-  box-shadow: var(--shadow);
 }
 
 .modal-content > img {
   width: 100%;
   max-height: 260px;
-  margin-bottom: 20px;
-  border-radius: 7px;
+  margin-bottom: 18px;
   object-fit: cover;
 }
 
 .modal-content h3 {
   margin-bottom: 8px;
-  font-size: 27px;
-}
-
-.modal-content .desc {
-  font-size: 13px;
+  font-size: 26px;
 }
 
 .modal-close {
   position: absolute;
-  z-index: 2;
   top: 10px;
   right: 10px;
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
+  width: 36px;
+  height: 36px;
   border: 0;
   border-radius: 50%;
   background: var(--ink);
   color: var(--cream);
-  font-size: 25px;
-  line-height: 1;
+  font-size: 24px;
 }
 
 .modal-footer {
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
-/* [SERVICE] Footer has three columns in service.html, unlike the other pages. */
+/* [SERVICE] Services page footer. */
 .footer {
-  padding: 58px 0 0;
+  padding: 48px 0 20px;
   background: var(--ink);
   color: var(--cream);
 }
@@ -1042,10 +795,8 @@ body:not(.home-page) .showreel > img {
 }
 
 .footer .footer-grid h4 {
-  margin-bottom: 13px;
   color: var(--gold);
   font: 700 12px var(--sans);
-  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
@@ -1059,25 +810,18 @@ body:not(.home-page) .showreel > img {
   margin-bottom: 8px;
 }
 
-.footer .footer-grid a {
-  color: var(--text-soft);
-  font-size: 13px;
-  transition: color var(--transition);
-}
-
-.footer .footer-grid a:hover {
-  color: var(--orange);
+.footer .footer-grid a,
+.footer-bottom {
+  color: var(--light-text);
+  font-size: 12px;
 }
 
 .footer-bottom {
-  padding-top: 20px;
-  color: var(--text-soft);
-  font-size: 11px;
+  padding-top: 18px;
 }
 
-/* ==========================================================================
-   [GALLERY] FILTER BAR, PHOTO MASONRY, VIDEO EMBEDS, AND LIGHTBOX
-   HTML file: gallery.html
+/* ========================================================================== 
+   [GALLERY] FILTERS, PHOTOS, VIDEOS, AND LIGHTBOX
    ========================================================================== */
 
 .filters {
@@ -1085,40 +829,27 @@ body:not(.home-page) .showreel > img {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  width: min(var(--container), calc(100% - 48px));
-  margin: 38px auto 28px;
+  gap: 9px;
+  width: min(1200px, calc(100% - 48px));
+  margin: 32px auto 26px;
   color: var(--crimson);
   font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1px;
+  font-weight: 700;
 }
 
-/* [GALLERY] CSS columns create the masonry-like photo layout specified in PPT. */
 .photos.grid {
-  width: min(var(--container), calc(100% - 48px));
+  width: min(1200px, calc(100% - 48px));
   margin: 0 auto 40px;
-  columns: 3 260px;
-  column-gap: 18px;
+  columns: 3 250px;
+  column-gap: 16px;
 }
 
 .photos .card {
   display: inline-block;
   width: 100%;
-  margin: 0 0 18px;
-  overflow: hidden;
+  margin: 0 0 16px;
   break-inside: avoid;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--cream);
-  box-shadow: 0 5px 18px rgba(44, 30, 27, 0.07);
   cursor: zoom-in;
-  transition: transform var(--transition), box-shadow var(--transition);
-}
-
-.photos .card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow);
 }
 
 .photos .card img {
@@ -1126,29 +857,18 @@ body:not(.home-page) .showreel > img {
   height: auto;
   aspect-ratio: auto;
   object-fit: cover;
-  transition: transform 400ms ease;
 }
 
-.photos .card:hover img {
-  transform: scale(1.025);
-}
-
-/* [GALLERY] Two responsive 16:9 video embeds. */
 .videos.grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 18px;
   width: min(980px, calc(100% - 48px));
-  margin: 0 auto 70px;
+  margin: 0 auto 60px;
 }
 
 .videos .card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
   background: var(--ink);
-  box-shadow: 0 5px 18px rgba(44, 30, 27, 0.08);
 }
 
 .videos iframe {
@@ -1158,16 +878,16 @@ body:not(.home-page) .showreel > img {
   border: 0;
 }
 
-/* [GALLERY] Gallery's footer is a single centered line of text. */
+/* [GALLERY] Single-line footer. */
 body:has(.photos) > footer {
-  padding: 25px 24px;
+  padding: 24px;
   background: var(--ink);
   color: var(--cream);
   font-size: 12px;
   text-align: center;
 }
 
-/* [GALLERY] Image lightbox; JS can show it by adding .active/.open or inline style. */
+/* [GALLERY] Enlarged photo view. */
 #lightbox {
   position: fixed;
   z-index: 2000;
@@ -1175,7 +895,7 @@ body:has(.photos) > footer {
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 30px;
+  padding: 24px;
   background: rgba(44, 30, 27, 0.94);
   cursor: zoom-out;
 }
@@ -1187,122 +907,92 @@ body:has(.photos) > footer {
 }
 
 #lightbox img {
-  width: auto;
-  max-width: min(1100px, 94vw);
+  max-width: 94vw;
   max-height: 88vh;
-  border: 3px solid var(--cream);
-  border-radius: 5px;
+  border: 2px solid var(--cream);
   object-fit: contain;
 }
 
-/* ==========================================================================
-   [CONTACT] CONTACT BANNER, DETAILS, STUDIO PHOTO, AND MAP
-   HTML file: contact.html
+/* ========================================================================== 
+   [CONTACT] CONTACT DETAILS, PHOTO, AND MAP
    ========================================================================== */
 
 .contact-banner {
-  position: relative;
   display: flex;
-  min-height: 255px;
+  min-height: 240px;
   align-items: center;
-  overflow: hidden;
-  background: linear-gradient(115deg, var(--ink), var(--crimson));
+  background: var(--ink);
   color: var(--cream);
 }
 
-.contact-banner::after {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 82% 18%, rgba(241, 196, 15, 0.18), transparent 38%);
-  content: '';
-  pointer-events: none;
-}
-
 .contact-banner .container {
-  position: relative;
-  z-index: 1;
-  padding-block: 48px;
+  padding: 42px 0;
 }
 
 .contact-banner h1 {
   margin-bottom: 0;
   color: var(--cream);
-  font-size: clamp(39px, 5vw, 58px);
+  font-size: clamp(38px, 5vw, 56px);
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-columns: 0.9fr 1.1fr;
   align-items: start;
-  gap: clamp(24px, 4vw, 48px);
+  gap: 36px;
 }
 
-.contact-left {
+.contact-left,
+.contact-right {
   display: grid;
-  gap: 13px;
+  gap: 14px;
 }
 
 .info-box {
-  padding: 19px 21px;
+  padding: 17px 19px;
   border: 1px solid var(--line);
   border-left: 4px solid var(--crimson);
-  border-radius: 7px;
-  background: rgba(230, 126, 34, 0.055);
+  border-radius: 5px;
+  background: rgba(230, 126, 34, 0.06);
 }
 
 .info-box h3 {
   margin-bottom: 5px;
   color: var(--crimson);
   font: 700 12px var(--sans);
-  letter-spacing: 0.5px;
   text-transform: uppercase;
 }
 
 .info-box p {
   margin-bottom: 0;
-  color: var(--text-muted);
+  color: var(--muted);
   font-size: 13px;
 }
 
 .info-box a {
-  color: var(--ink);
   font-weight: 700;
-  transition: color var(--transition);
 }
 
-.info-box a:hover {
+.info-box a:hover,
+.social-links a:hover {
   color: var(--crimson);
 }
 
 .social-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 9px;
 }
 
 .social-links a {
   padding: 6px 10px;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 4px;
   font-size: 12px;
 }
 
-.social-links a:hover {
-  border-color: var(--orange);
-  background: rgba(230, 126, 34, 0.1);
-}
-
-.contact-left > .button {
-  justify-self: start;
-  margin-top: 5px;
-}
-
-.contact-right {
-  display: grid;
-  gap: 18px;
-}
-
+.contact-left > .button,
 .contact-right > .button {
   justify-self: start;
 }
@@ -1311,9 +1001,8 @@ body:has(.photos) > footer {
 .map {
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 6px;
   background: rgba(230, 126, 34, 0.07);
-  box-shadow: 0 5px 18px rgba(44, 30, 27, 0.06);
 }
 
 .studio-photo img {
@@ -1330,14 +1019,12 @@ body:has(.photos) > footer {
   border: 0;
 }
 
-/* ==========================================================================
+/* ========================================================================== 
    [GLOBAL] FOOTER
-   HTML files: home(2).html, about.html, service.html, contact.html
-   Gallery has its own single-line footer styling above.
    ========================================================================== */
 
 body > footer:not(.footer) {
-  padding: 58px 0 24px;
+  padding: 48px 0 22px;
   background: var(--ink);
   color: var(--cream);
 }
@@ -1345,49 +1032,45 @@ body > footer:not(.footer) {
 .footer-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 28px;
-  padding-bottom: 30px;
-  border-bottom: 1px solid var(--line-light);
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--light-line);
 }
 
 .footer-logo {
   display: inline-block;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   color: var(--cream);
-  font: 700 25px var(--serif);
+  font: 700 24px var(--serif);
+}
+
+.footer-grid h3 {
+  margin-bottom: 12px;
+  color: var(--gold);
+  font: 700 12px var(--sans);
+  text-transform: uppercase;
 }
 
 .footer-grid p,
 .footer-grid a:not(.footer-logo) {
   display: block;
-  margin-bottom: 8px;
-  color: var(--text-soft);
+  margin-bottom: 7px;
+  color: var(--light-text);
   font-size: 12px;
 }
 
-.footer-grid a:not(.footer-logo) {
-  transition: color var(--transition);
-}
-
-.footer-grid a:not(.footer-logo):hover {
+.footer-grid a:not(.footer-logo):hover,
+.footer .footer-grid a:hover {
   color: var(--orange);
-}
-
-.footer-grid h3 {
-  margin-bottom: 14px;
-  color: var(--gold);
-  font: 700 12px var(--sans);
-  letter-spacing: 1px;
-  text-transform: uppercase;
 }
 
 .copyright {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-top: 18px;
-  color: var(--text-soft);
+  gap: 14px;
+  padding-top: 16px;
+  color: var(--light-text);
   font-size: 10px;
 }
 
@@ -1395,20 +1078,16 @@ body > footer:not(.footer) {
   margin-bottom: 0;
 }
 
-/* ==========================================================================
-   [GLOBAL] RESPONSIVE LAYOUTS
-   Responsive behavior is shared across all five HTML pages.
+/* ========================================================================== 
+   [GLOBAL] RESPONSIVE LAYOUT
    ========================================================================== */
 
-@media (max-width: 1050px) {
+@media (max-width: 1000px) {
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
+  .footer-grid,
   .footer .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1419,42 +1098,39 @@ body > footer:not(.footer) {
   .navbar .nav-container,
   .filters,
   .photos.grid {
-    width: min(100% - 36px, var(--container));
+    width: calc(100% - 36px);
   }
 
   .header-inner,
   .nav-container {
-    min-height: 68px;
+    min-height: 66px;
   }
 
   .logo img,
   .logo-img {
-    width: 104px;
-    height: 55px;
+    width: 100px;
+    height: 52px;
   }
 
-  /* [GLOBAL] Mobile navigation dropdown for each page's existing nav ID/class. */
   .menu-btn,
   .menu-toggle {
     display: inline-flex;
-    flex: 0 0 auto;
+    flex-shrink: 0;
   }
 
   #mainNav,
   #siteNav,
   .navbar .nav-links {
     position: absolute;
-    top: calc(100% + 1px);
-    right: 18px;
-    left: 18px;
+    top: 100%;
+    right: 0;
+    left: 0;
     display: none;
     align-items: stretch;
     gap: 0;
-    padding: 10px 18px;
+    padding: 8px 16px;
     border: 1px solid var(--line);
-    border-radius: 0 0 10px 10px;
     background: var(--cream);
-    box-shadow: var(--shadow);
   }
 
   #mainNav.open,
@@ -1468,7 +1144,7 @@ body > footer:not(.footer) {
   #mainNav a,
   #siteNav a,
   .navbar .nav-links a {
-    padding: 12px 2px;
+    padding: 11px 2px;
     border-bottom: 1px solid var(--line);
   }
 
@@ -1478,34 +1154,23 @@ body > footer:not(.footer) {
     border-bottom: 0;
   }
 
-  #mainNav a::after,
-  #siteNav a::after,
-  .navbar .nav-links a::after {
-    display: none;
-  }
-
   .hero {
-    min-height: 500px;
+    min-height: 480px;
   }
 
   .hero-content {
-    padding-block: 72px;
-  }
-
-  .hero-shade {
-    background: linear-gradient(90deg, rgba(44, 30, 27, 0.94), rgba(44, 30, 27, 0.56));
+    padding: 65px 0;
   }
 
   .section,
   .section-soft {
-    padding-block: 58px;
+    padding: 55px 0;
   }
 
   .section-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 12px;
-    margin-bottom: 26px;
+    gap: 10px;
   }
 
   .showreel {
@@ -1516,27 +1181,15 @@ body > footer:not(.footer) {
     aspect-ratio: 16 / 10;
   }
 
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-
   .reasons,
-  .grid-3 {
-    grid-template-columns: 1fr;
-  }
-
+  .grid-3,
   .contact-grid {
     grid-template-columns: 1fr;
   }
 
-  .contact-banner {
-    min-height: 220px;
-  }
-
   .videos.grid {
     grid-template-columns: 1fr;
-    width: min(100% - 36px, 600px);
+    width: calc(100% - 36px);
   }
 
   .copyright {
@@ -1555,11 +1208,11 @@ body > footer:not(.footer) {
   }
 
   .hero {
-    min-height: 470px;
+    min-height: 450px;
   }
 
   .hero h1 {
-    font-size: clamp(37px, 11vw, 50px);
+    font-size: clamp(36px, 10vw, 48px);
   }
 
   .hero-content > p:not(.eyebrow) {
@@ -1581,7 +1234,6 @@ body > footer:not(.footer) {
 
   .cards,
   .grid-4,
-  .grid-3,
   .gallery,
   .footer-grid,
   .footer .footer-grid {
@@ -1597,19 +1249,14 @@ body > footer:not(.footer) {
     justify-content: flex-start;
   }
 
-  .filter-buttons {
-    gap: 8px;
-  }
-
   .filter-btn,
   .filters button {
-    min-height: 37px;
-    padding: 8px 12px;
+    padding: 8px 11px;
     font-size: 11px;
   }
 
   .card-body {
-    padding: 18px;
+    padding: 16px;
   }
 
   .modal {
@@ -1617,26 +1264,14 @@ body > footer:not(.footer) {
   }
 
   .modal-content {
-    padding: 22px 18px;
+    padding: 20px 16px;
   }
 
   .info-box {
-    padding: 16px;
+    padding: 15px;
   }
 
   .map iframe {
     min-height: 250px;
-  }
-}
-
-/* [GLOBAL] Respect reduced-motion preferences. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }
